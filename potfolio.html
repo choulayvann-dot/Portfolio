@@ -1,0 +1,1600 @@
+<!doctype html>
+<html class="dark scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Van Choulay | IT Student Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Montserrat:wght@700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#93000a",
+              "surface-container-low": "#1c1b1b",
+              "on-surface-variant": "#b9cacb",
+              "on-background": "#e5e2e1",
+              tertiary: "#faf3ff",
+              "inverse-primary": "#006970",
+              "secondary-container": "#ad00fe",
+              "primary-fixed-dim": "#00dbe9",
+              outline: "#849495",
+              "primary-container": "#00f0ff",
+              "on-primary-fixed-variant": "#004f54",
+              "surface-container-lowest": "#0e0e0e",
+              "on-secondary-fixed-variant": "#7000a7",
+              "on-primary-fixed": "#002022",
+              "secondary-fixed-dim": "#e5b4ff",
+              surface: "#131313",
+              "inverse-on-surface": "#313030",
+              "on-error": "#690005",
+              "surface-dim": "#131313",
+              "on-tertiary-container": "#7213ff",
+              background: "#131313",
+              "on-primary-container": "#006970",
+              "on-secondary": "#4f0077",
+              "primary-fixed": "#7df4ff",
+              "on-primary": "#00363a",
+              "tertiary-fixed-dim": "#d1bcff",
+              "on-surface": "#e5e2e1",
+              "on-tertiary-fixed": "#23005b",
+              primary: "#dbfcff",
+              "on-secondary-container": "#fef0ff",
+              "surface-container-high": "#2a2a2a",
+              secondary: "#e5b4ff",
+              "secondary-fixed": "#f5d9ff",
+              "surface-bright": "#3a3939",
+              "inverse-surface": "#e5e2e1",
+              "on-secondary-fixed": "#30004b",
+              "surface-container-highest": "#353534",
+              "tertiary-container": "#e1d2ff",
+              "on-error-container": "#ffdad6",
+              "on-tertiary-fixed-variant": "#5700c9",
+              "on-tertiary": "#3c0090",
+              error: "#ffb4ab",
+              "surface-container": "#201f1f",
+              "outline-variant": "#3b494b",
+              "tertiary-fixed": "#e9ddff",
+              "surface-tint": "#00dbe9",
+              "surface-variant": "#353534",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "container-max": "1280px",
+              "section-gap": "120px",
+              unit: "8px",
+            },
+            fontFamily: {
+              "display-lg-mobile": [
+                "Montserrat",
+                "Noto Sans Khmer",
+                "sans-serif",
+              ],
+              "headline-md": ["Montserrat", "Noto Sans Khmer", "sans-serif"],
+              "label-caps": ["Inter", "Noto Sans Khmer", "sans-serif"],
+              "display-lg": ["Montserrat", "Noto Sans Khmer", "sans-serif"],
+              "body-lg": ["Inter", "Noto Sans Khmer", "sans-serif"],
+              "body-md": ["Inter", "Noto Sans Khmer", "sans-serif"],
+              "code-sm": ["JetBrains Mono", "monospace"],
+              khmer: ["Noto Sans Khmer", "Inter", "sans-serif"],
+            },
+            fontSize: {
+              "display-lg-mobile": [
+                "40px",
+                { lineHeight: "1.2", fontWeight: "800" },
+              ],
+              "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "700" }],
+              "label-caps": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.1em", fontWeight: "700" },
+              ],
+              "display-lg": [
+                "64px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "800",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "code-sm": ["14px", { lineHeight: "1.5", fontWeight: "500" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .lang-kh {
+        font-family: "Noto Sans Khmer", "Inter", sans-serif;
+      }
+      .glass-panel {
+        background: rgba(28, 27, 27, 0.45);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition:
+          border-color 0.35s,
+          box-shadow 0.35s,
+          transform 0.35s;
+      }
+      .glass-panel:hover {
+        border-color: rgba(0, 240, 255, 0.35);
+        box-shadow:
+          0 0 28px rgba(0, 240, 255, 0.12),
+          0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .skill-bar {
+        height: 4px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .skill-bar > span {
+        display: block;
+        height: 100%;
+        border-radius: 9999px;
+        width: 0;
+        transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        background: linear-gradient(90deg, #00f0ff, #ad00fe);
+      }
+      .reveal.active .skill-bar > span {
+        width: var(--level, 70%);
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .float-anim {
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes glow-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(0, 240, 255, 0.35);
+        }
+      }
+      .glow-ring {
+        animation: glow-pulse 3s ease-in-out infinite;
+      }
+      @keyframes modalIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .modal-in {
+        animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      #mobileMenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      #mobileMenu.open {
+        max-height: 320px;
+      }
+      /* Ink-wash portrait frame */
+      .ink-frame {
+        position: relative;
+        border-radius: 50%;
+        background:
+          radial-gradient(
+            ellipse 80% 70% at 30% 20%,
+            rgba(0, 240, 255, 0.25),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 70% 80%,
+            rgba(173, 0, 254, 0.2),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 50% 50%,
+            rgba(229, 180, 255, 0.12),
+            transparent 60%
+          ),
+          linear-gradient(145deg, #1a1a1a 0%, #0a0a0a 100%);
+        box-shadow:
+          inset 0 0 40px rgba(0, 0, 0, 0.5),
+          0 0 0 2px rgba(0, 240, 255, 0.15),
+          0 0 60px rgba(0, 240, 255, 0.12);
+      }
+      .ink-frame::before {
+        content: "";
+        position: absolute;
+        inset: -8%;
+        border-radius: 50%;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(0, 240, 255, 0.08) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(173, 0, 254, 0.1) 0%,
+            transparent 45%
+          );
+        filter: blur(12px);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .ink-frame img {
+        position: relative;
+        z-index: 1;
+        filter: contrast(1.05) saturate(1.1);
+        mask-image: radial-gradient(
+          circle at 50% 45%,
+          black 55%,
+          transparent 78%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 45%,
+          black 55%,
+          transparent 78%
+        );
+      }
+      .ink-splash {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(1px);
+        opacity: 0.4;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-surface font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <!-- Nav -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl border-b border-white/10"
+    >
+      <div
+        class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-gutter h-16 sm:h-20"
+      >
+        <a
+          href="#"
+          class="flex items-center gap-3 hover:scale-105 transition-transform"
+          onclick="
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return false;
+          "
+        >
+          <img
+            alt="Van Choulay"
+            class="h-9 w-9 sm:h-10 sm:w-10 rounded-md object-cover ring-1 ring-primary-container/30"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmDb2-Bdca22J8jubMsqbf2MLdM-Ghy1NQ143H4lzy8vP045z5Ufg3WVVLq4O6PwC5Lkx5DmRmaRvyi3epOmn9ylcZ2kjiCACKgtU8J7tLcQ8vYcAHQg4M7KRe1PXTsVXVXlfMfvUc_LsI2cKocHJXSBOHi3bJyIMHyA-N6iTaxP430tl31SyLbOkPG7uRgJCeZ8IQQz2Y3u008u_Nn-kB1wqmnb2INv7gbHWFTz12rBlzhcw9xMuMxw"
+          />
+          <span
+            class="font-display-lg-mobile tracking-tighter text-primary hidden sm:block text-xl sm:text-2xl"
+            >Van Choulay</span
+          >
+        </a>
+        <div class="hidden md:flex items-center gap-8 font-body-md">
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors"
+            href="#about"
+            >About</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors"
+            href="#skills"
+            >Skills</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors"
+            href="#projects"
+            >Projects</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors"
+            href="#experience"
+            >Experience</a
+          >
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button
+            type="button"
+            id="langToggle"
+            class="text-on-surface-variant hover:text-primary flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-1 rounded-lg hover:bg-white/5"
+          >
+            <span class="material-symbols-outlined text-[18px]">language</span>
+            <span id="langLabel">EN</span>
+          </button>
+          <a
+            class="hidden sm:inline-flex bg-primary-container text-on-primary-container px-5 py-2 rounded-lg font-bold hover:shadow-[0_0_18px_rgba(0,240,255,0.45)] transition-all"
+            href="#contact"
+          >
+            <span class="lang-en">Hire Me</span
+            ><span class="lang-kh hidden">ជួលខ្ញុំ</span>
+          </a>
+          <button
+            type="button"
+            id="menuBtn"
+            class="md:hidden text-on-surface-variant hover:text-primary p-2 rounded-lg hover:bg-white/5"
+            aria-label="Menu"
+          >
+            <span class="material-symbols-outlined" id="menuIcon">menu</span>
+          </button>
+        </div>
+      </div>
+      <div
+        id="mobileMenu"
+        class="md:hidden border-t border-white/5 bg-surface/95 backdrop-blur-xl"
+      >
+        <div class="flex flex-col px-margin-mobile py-3 gap-1">
+          <a
+            class="py-3 px-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5"
+            href="#about"
+            onclick="closeMobile()"
+            >About</a
+          >
+          <a
+            class="py-3 px-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5"
+            href="#skills"
+            onclick="closeMobile()"
+            >Skills</a
+          >
+          <a
+            class="py-3 px-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5"
+            href="#projects"
+            onclick="closeMobile()"
+            >Projects</a
+          >
+          <a
+            class="py-3 px-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white/5"
+            href="#experience"
+            onclick="closeMobile()"
+            >Experience</a
+          >
+          <a
+            class="py-3 px-3 rounded-lg bg-primary-container/15 text-primary-container font-bold"
+            href="#contact"
+            onclick="closeMobile()"
+          >
+            <span class="lang-en">Hire Me</span
+            ><span class="lang-kh hidden">ជួលខ្ញុំ</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section
+      class="relative min-h-[100svh] flex items-center justify-center pt-20 px-margin-mobile md:px-gutter"
+    >
+      <div class="absolute inset-0 w-full h-full opacity-40">
+        <canvas
+          id="shader-canvas"
+          style="display: block; width: 100%; height: 100%"
+        ></canvas>
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background pointer-events-none"
+      ></div>
+      <div
+        class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-gutter items-center py-12"
+      >
+        <div class="order-2 md:order-1 flex flex-col gap-5 sm:gap-6 reveal">
+          <div
+            class="inline-flex items-center gap-2 bg-surface-container-high/80 border border-outline-variant rounded-full px-4 py-1.5 w-fit backdrop-blur-sm"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-primary-container animate-pulse"
+            ></span>
+            <span class="font-code-sm text-code-sm text-primary-fixed-dim"
+              >const status = "Available for Work";</span
+            >
+          </div>
+          <h1
+            class="font-display-lg text-[clamp(2rem,8vw,4rem)] leading-tight text-on-surface"
+          >
+            <span
+              class="block lang-en text-on-surface-variant text-[0.45em] font-semibold tracking-wide mb-1"
+              >Hi, I'm</span
+            >
+            <span
+              class="block lang-kh hidden text-on-surface-variant text-[0.45em] font-semibold tracking-wide mb-1"
+              >សួស្តី ខ្ញុំគឺ</span
+            >
+            <span
+              class="bg-gradient-to-r from-primary-container via-primary to-secondary-fixed-dim bg-clip-text text-transparent"
+              >Van Choulay</span
+            >
+          </h1>
+          <p
+            class="font-body-lg text-on-surface-variant max-w-xl text-[15px] sm:text-lg"
+          >
+            <span class="lang-en"
+              >First-year IT student at Pannasastra Institute (Kampong Speu).
+              Building web experiences through study & self-learning.</span
+            >
+            <span class="lang-kh hidden"
+              >និស្សិត IT ឆ្នាំទី១ នៅវិទ្យាស្ថានបញ្ញាសាស្ត្រ (កំពង់ស្ពឺ)។
+              កសាងបទពិសោធន៍គេហទំព័រតាមការសិក្សា និងរៀនដោយខ្លួនឯង។</span
+            >
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              class="bg-primary-container text-on-primary-container px-6 sm:px-8 py-3 rounded-lg font-bold hover:shadow-[0_0_24px_rgba(0,240,255,0.45)] transition-all flex items-center gap-2 active:scale-95"
+              href="#contact"
+            >
+              <span class="lang-en">Hire Me</span
+              ><span class="lang-kh hidden">ជួលខ្ញុំ</span>
+              <span class="material-symbols-outlined text-[18px]"
+                >arrow_forward</span
+              >
+            </a>
+            <button
+              type="button"
+              onclick="openAboutMe()"
+              class="border border-outline text-on-surface hover:border-primary-container hover:text-primary-container px-6 sm:px-8 py-3 rounded-lg font-bold transition-all flex items-center gap-2 bg-transparent active:scale-95"
+            >
+              <span class="material-symbols-outlined text-[18px]">person</span>
+              <span class="lang-en">Resume / About</span>
+              <span class="lang-kh hidden">ប្រវត្តិរូប</span>
+            </button>
+          </div>
+        </div>
+        <!-- Portrait — right on desktop, top on mobile -->
+        <div
+          class="order-1 md:order-2 flex justify-center md:justify-end reveal"
+        >
+          <div
+            class="relative w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 float-anim"
+          >
+            <span
+              class="ink-splash w-24 h-24 bg-primary-container/30 -top-4 -left-6"
+            ></span>
+            <span
+              class="ink-splash w-20 h-20 bg-secondary-container/25 bottom-0 -right-4"
+            ></span>
+            <div class="ink-frame relative w-full h-full p-2 glow-ring">
+              <img
+                alt="Van Choulay"
+                class="w-full h-full object-cover rounded-full border-2 border-surface-container-high/50"
+                src="./image4.png"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About terminal (short) -->
+    <section
+      class="py-16 sm:py-24 md:py-section-gap px-margin-mobile md:px-gutter relative"
+      id="about"
+    >
+      <div class="max-w-container-max mx-auto reveal">
+        <h2
+          class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-8 sm:mb-12 flex items-center gap-3"
+        >
+          <span
+            class="material-symbols-outlined text-primary-container text-3xl sm:text-4xl"
+            >terminal</span
+          >
+          <span class="lang-en">About_Me.md</span
+          ><span class="lang-kh hidden">អំពីខ្ញុំ.md</span>
+        </h2>
+        <div class="glass-panel rounded-xl overflow-hidden shadow-2xl">
+          <div
+            class="bg-surface-container-lowest px-4 py-3 flex items-center gap-2 border-b border-outline-variant"
+          >
+            <div class="w-3 h-3 rounded-full bg-error"></div>
+            <div class="w-3 h-3 rounded-full bg-[#f0db4f]"></div>
+            <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+            <span
+              class="ml-3 font-code-sm text-code-sm text-on-surface-variant truncate"
+              >guest@vanchoulay: ~</span
+            >
+          </div>
+          <div
+            class="p-5 sm:p-8 font-code-sm text-code-sm leading-relaxed text-on-surface-variant bg-surface-container-low/50 text-[13px] sm:text-sm"
+          >
+            <p class="mb-3">
+              <span class="text-secondary-fixed-dim">user@vanchoulay:~$</span>
+              cat education.txt
+            </p>
+            <div
+              class="pl-4 mb-5 border-l-2 border-primary-container/40 space-y-1"
+            >
+              <p class="text-on-surface">
+                &gt; High School Graduate 2025 (Grade B)
+              </p>
+              <p class="text-on-surface">
+                &gt; Year 1 IT · Brachñāsāstra Technology Institute · Kampong
+                Speu
+              </p>
+              <p class="text-on-surface">
+                &gt; Based in Chbar Mon, Kampong Speu
+              </p>
+            </div>
+            <p class="mb-3">
+              <span class="text-secondary-fixed-dim">user@vanchoulay:~$</span>
+              cat summary.txt
+            </p>
+            <div
+              class="pl-4 border-l-2 border-secondary-container/40 text-on-surface space-y-2"
+            >
+              <p class="lang-en opacity-90">
+                Web development via university + self-learning. HTML, CSS, basic
+                JS · personal projects · IT Professional V Workshop (Jan 25,
+                2026).
+              </p>
+              <p class="lang-kh hidden opacity-90">
+                រៀន web តាមសាកលវិទ្យាល័យ និងខ្លួនឯង។ HTML, CSS, JS មូលដ្ឋាន ·
+                គម្រោងផ្ទាល់ខ្លួន · IT Professional V (២៥ មករា ២០២៦)។
+              </p>
+            </div>
+            <p class="mt-4">
+              <button
+                type="button"
+                onclick="openAboutMe()"
+                class="text-primary-container hover:underline font-code-sm"
+              >
+                → read full About Me
+              </button>
+            </p>
+            <p class="mt-2 flex items-center">
+              <span class="text-secondary-fixed-dim">user@vanchoulay:~$</span>
+              <span
+                class="w-2 h-4 bg-primary-container ml-2 animate-pulse"
+              ></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section
+      class="py-16 sm:py-24 md:py-section-gap px-margin-mobile md:px-gutter bg-surface-container-lowest"
+      id="skills"
+    >
+      <div class="max-w-container-max mx-auto reveal">
+        <h2
+          class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-3 text-center"
+        >
+          <span class="lang-en">Technical Stack</span
+          ><span class="lang-kh hidden">ជំនាញបច្ចេកទេស</span>
+        </h2>
+        <p
+          class="text-center text-on-surface-variant text-sm mb-10 max-w-lg mx-auto"
+        >
+          <span class="lang-en"
+            >Web · Office · Database · AI — always learning</span
+          >
+          <span class="lang-kh hidden"
+            >គេហទំព័រ · Office · Database · AI — កំពុងរៀនបន្ត</span
+          >
+        </p>
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"
+        >
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'HTML5',
+                'Semantic markup, accessibility, modern HTML. Personal projects built with HTML/CSS.',
+                '85%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-primary-container"
+            >
+              <span class="material-symbols-outlined text-3xl">html</span>
+            </div>
+            <span class="font-bold text-sm">HTML5</span>
+            <div class="skill-bar w-full" style="--level: 85%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'CSS3 / Tailwind',
+                'Layouts, responsive design. Learning Tailwind utilities.',
+                '70%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#2965f1]"
+            >
+              <span class="material-symbols-outlined text-3xl">css</span>
+            </div>
+            <span class="font-bold text-sm text-center">CSS3 / Tailwind</span>
+            <div class="skill-bar w-full" style="--level: 70%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'JavaScript',
+                'DOM, events, basic interactivity — learning continuously.',
+                '30%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#f0db4f]"
+            >
+              <span class="material-symbols-outlined text-3xl">javascript</span>
+            </div>
+            <span class="font-bold text-sm">JavaScript</span>
+            <div class="skill-bar w-full" style="--level: 30%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'Bootstrap',
+                'Basic grid & components — learning alongside Tailwind.',
+                '35%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#7952b3]"
+            >
+              <span class="material-symbols-outlined text-3xl">view_quilt</span>
+            </div>
+            <span class="font-bold text-sm text-center"
+              >Bootstrap
+              <span
+                class="block text-[10px] font-normal text-on-surface-variant"
+                >basic</span
+              ></span
+            >
+            <div class="skill-bar w-full" style="--level: 35%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'Microsoft Word',
+                'Documents, formatting, academic reports.',
+                '90%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#2b579a]"
+            >
+              <span class="material-symbols-outlined text-3xl"
+                >description</span
+              >
+            </div>
+            <span class="font-bold text-sm">MS Word</span>
+            <div class="skill-bar w-full" style="--level: 90%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'Microsoft Excel',
+                'Spreadsheets, formulas, basic charts.',
+                '50%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#217346]"
+            >
+              <span class="material-symbols-outlined text-3xl"
+                >table_chart</span
+              >
+            </div>
+            <span class="font-bold text-sm">MS Excel</span>
+            <div class="skill-bar w-full" style="--level: 50%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'Access & Database',
+                'MS Access basics, tables, queries.',
+                '45%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-[#a4373a]"
+            >
+              <span class="material-symbols-outlined text-3xl">database</span>
+            </div>
+            <span class="font-bold text-sm text-center">Access / DB</span>
+            <div class="skill-bar w-full" style="--level: 45%">
+              <span></span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onclick="
+              showSkill(
+                'AI Tools',
+                'ChatGPT & AI assistants for learning and productivity.',
+                '70%',
+              )
+            "
+            class="glass-panel p-5 rounded-xl flex flex-col items-center gap-3 hover:-translate-y-1.5 transition-transform w-full cursor-pointer"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-secondary-fixed-dim"
+            >
+              <span class="material-symbols-outlined text-3xl">smart_toy</span>
+            </div>
+            <span class="font-bold text-sm">AI Tools</span>
+            <div class="skill-bar w-full" style="--level: 70%">
+              <span></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects — 4 cards · Live Demo = site · GitHub = repo -->
+    <section
+      class="py-16 sm:py-24 md:py-section-gap px-margin-mobile md:px-gutter"
+      id="projects"
+    >
+      <div class="max-w-container-max mx-auto reveal">
+        <h2
+          class="font-headline-md text-2xl sm:text-headline-md text-on-surface mb-8 sm:mb-12"
+        >
+          <span class="lang-en">Featured Work</span
+          ><span class="lang-kh hidden">ស្នាដៃលេចធ្លោ</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 1 -->
+          <article
+            class="glass-panel rounded-xl overflow-hidden group flex flex-col"
+          >
+            <div class="relative h-40 overflow-hidden">
+              <img
+                alt="BTI"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                src="./image6.png"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"
+              ></div>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-primary-container mb-2">
+                Brachñāsāstra Technology Institute, Kampong Speu
+              </h3>
+              <p
+                class="text-on-surface-variant text-sm mb-4 flex-1 line-clamp-2"
+              >
+                Brachñāsāstra Technology Institute, Kampong Speu · HTML /
+                Tailwind / JS
+              </p>
+              <div class="flex gap-2">
+                <a
+                  href="https://brach-s-stra-technology-institute-k.vercel.app/"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/choulayvann-dot/Brach-s-stra-Technology-Institute-Kampong-Speu"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center border border-outline hover:border-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article
+            class="glass-panel rounded-xl overflow-hidden group flex flex-col"
+          >
+            <div class="relative h-40 overflow-hidden">
+              <img
+                alt="Community"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                src="./image7.png"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"
+              ></div>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-secondary-fixed-dim mb-2">
+                Community UI
+              </h3>
+              <p
+                class="text-on-surface-variant text-sm mb-4 flex-1 line-clamp-2"
+              >
+                About Community· responsive HTML / CSS
+              </p>
+              <div class="flex gap-2">
+                <a
+                  href="https://community-demo-gamma.vercel.app/"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center bg-surface-container-high hover:bg-secondary-fixed-dim hover:text-on-secondary text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/choulayvann-dot/Community-Demo"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center border border-outline hover:border-secondary-fixed-dim text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article
+            class="glass-panel rounded-xl overflow-hidden group flex flex-col"
+          >
+            <div
+              class="relative h-40 overflow-hidden bg-surface-container flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-5xl text-primary-container/40"
+                >dashboard</span
+              >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-primary mb-2">
+                ByteForge Admin
+              </h3>
+              <p
+                class="text-on-surface-variant text-sm mb-4 flex-1 line-clamp-2"
+              >
+                Cyberpunk admin · inventory, orders · Tailwind + JS
+              </p>
+              <div class="flex gap-2">
+                <a
+                  href="https://byte-forge-for-first-wave.vercel.app/"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/choulayvann-dot/ByteForge-for-first-wave"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center border border-outline hover:border-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article
+            class="glass-panel rounded-xl overflow-hidden group flex flex-col"
+          >
+            <div
+              class="relative h-40 overflow-hidden bg-surface-container flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-5xl text-secondary-fixed-dim/50"
+                >web</span
+              >
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"
+              ></div>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-primary-fixed-dim mb-2">
+                Portfolio Site
+              </h3>
+              <p
+                class="text-on-surface-variant text-sm mb-4 flex-1 line-clamp-2"
+              >
+                This site · glassmorphism · EN/KH · responsive
+              </p>
+              <div class="flex gap-2">
+                <a
+                  href="#"
+                  onclick="
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return false;
+                  "
+                  class="flex-1 text-center bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/choulayvann-dot"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex-1 text-center border border-outline hover:border-primary-container text-on-surface py-2 rounded-lg text-sm transition-colors"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section
+      class="py-16 sm:py-24 md:py-section-gap px-margin-mobile md:px-gutter bg-surface-container-lowest"
+      id="experience"
+    >
+      <div class="max-w-container-max mx-auto reveal">
+        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+          <div class="w-full md:w-1/2">
+            <div
+              class="glass-panel rounded-xl p-2 relative group cursor-pointer"
+              onclick="openGallery(0)"
+              title="View gallery"
+            >
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-primary-container to-secondary-container rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-700"
+              ></div>
+              <img
+                alt="IT Professional V"
+                class="relative rounded-lg w-full h-auto object-cover border border-outline-variant max-h-72 sm:max-h-none"
+                src="./image5.png"
+              />
+              <div
+                class="absolute inset-0 flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"
+              >
+                <span
+                  class="bg-black/60 text-primary-container text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 backdrop-blur-sm"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >photo_library</span
+                  >
+                  +2 more photos
+                </span>
+              </div>
+            </div>
+
+            <!-- Image Gallery Lightbox -->
+            <div
+              id="galleryModal"
+              class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                onclick="closeGallery()"
+                class="absolute top-4 right-4 z-20 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10"
+                aria-label="Close"
+              >
+                <span class="material-symbols-outlined text-3xl">close</span>
+              </button>
+              <button
+                type="button"
+                onclick="galleryPrev()"
+                class="absolute left-2 sm:left-6 z-20 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10"
+                aria-label="Previous"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >chevron_left</span
+                >
+              </button>
+              <button
+                type="button"
+                onclick="galleryNext()"
+                class="absolute right-2 sm:right-6 z-20 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10"
+                aria-label="Next"
+              >
+                <span class="material-symbols-outlined text-4xl"
+                  >chevron_right</span
+                >
+              </button>
+              <div
+                class="relative max-w-4xl w-full flex flex-col items-center gap-4 modal-in"
+                onclick="event.stopPropagation()"
+              >
+                <img
+                  id="galleryImg"
+                  alt="Workshop photo"
+                  class="max-h-[70vh] w-auto max-w-full rounded-xl object-contain shadow-2xl border border-white/10"
+                  src=""
+                />
+                <p
+                  id="galleryCaption"
+                  class="text-on-surface-variant text-sm text-center"
+                ></p>
+                <div class="flex gap-2" id="galleryDots"></div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2 flex flex-col gap-5">
+            <div
+              class="inline-flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full w-fit border border-outline-variant"
+            >
+              <span
+                class="material-symbols-outlined text-sm text-primary-container"
+                >event</span
+              >
+              <span
+                class="font-label-caps text-label-caps text-on-surface-variant"
+                >Jan 25, 2026</span
+              >
+            </div>
+            <h2
+              class="font-display-lg-mobile text-2xl sm:text-3xl md:text-4xl text-on-surface"
+            >
+              IT Professional V
+            </h2>
+            <p class="text-on-surface-variant text-[15px] sm:text-lg">
+              <span class="lang-en"
+                >Workshop on professional IT practice — industry insights and
+                development. Bridging academic theory with real-world
+                skills.</span
+              >
+              <span class="lang-kh hidden"
+                >សិក្ខាសាលា IT Professional V — ទទួលបានចំណេះដឹងឧស្សាហកម្ម
+                និងការអភិវឌ្ឍវិជ្ជាជីវៈ។</span
+              >
+            </p>
+            <ul class="space-y-2 text-sm sm:text-base text-on-surface">
+              <li class="flex gap-2">
+                <span
+                  class="material-symbols-outlined text-primary-container text-[20px]"
+                  >check_circle</span
+                >
+                Industry & professional development
+              </li>
+              <li class="flex gap-2">
+                <span
+                  class="material-symbols-outlined text-primary-container text-[20px]"
+                  >check_circle</span
+                >
+                Collaboration & problem-solving
+              </li>
+              <li class="flex gap-2">
+                <span
+                  class="material-symbols-outlined text-primary-container text-[20px]"
+                  >check_circle</span
+                >
+                Web · Office · DB foundations
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <footer
+      class="bg-surface-container-lowest w-full py-16 sm:py-24 border-t border-white/5 flex flex-col items-center gap-6 max-w-container-max mx-auto px-margin-mobile"
+      id="contact"
+    >
+      <div class="text-center reveal">
+        <h2
+          class="font-display-lg-mobile text-2xl sm:text-3xl text-primary mb-3"
+        >
+          <span class="lang-en">Let's Connect</span
+          ><span class="lang-kh hidden">តភ្ជាប់ជាមួយខ្ញុំ</span>
+        </h2>
+        <p
+          class="text-on-surface-variant text-sm sm:text-base max-w-md mx-auto"
+        >
+          <span class="lang-en">Open to opportunities and collaborations.</span>
+          <span class="lang-kh hidden">បើកទទួលឱកាស និងកិច្ចសហការ។</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-4 reveal">
+        <a
+          href="https://www.facebook.com/share/18xQQ5SHTD/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener"
+          title="Facebook"
+          class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-[#1877f2] hover:scale-110 transition-all"
+        >
+          <span class="material-symbols-outlined">public</span>
+        </a>
+        <a
+          href="https://t.me/VanCHOULAY"
+          target="_blank"
+          rel="noopener"
+          title="Telegram"
+          class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-[#26a5e4] hover:scale-110 transition-all"
+        >
+          <span class="material-symbols-outlined">send</span>
+        </a>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=choulayvann@gmail.com"
+          title="Email"
+          class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary hover:scale-110 transition-all"
+        >
+          <span class="material-symbols-outlined">mail</span>
+        </a>
+        <a
+          href="https://github.com/choulayvann-dot"
+          target="_blank"
+          rel="noopener"
+          title="GitHub"
+          class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-on-surface hover:text-primary hover:scale-110 transition-all"
+        >
+          <span class="material-symbols-outlined">code</span>
+        </a>
+      </div>
+      <form
+        id="contactForm"
+        class="w-full max-w-md glass-panel rounded-xl p-5 sm:p-6 space-y-3 reveal"
+        onsubmit="
+          event.preventDefault();
+          sendToTelegram();
+        "
+      >
+        <input
+          required
+          id="cName"
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-sm text-on-surface focus:border-primary-container focus:outline-none"
+          placeholder="Your name"
+        />
+        <input
+          required
+          type="email"
+          id="cEmail"
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-sm text-on-surface focus:border-primary-container focus:outline-none"
+          placeholder="Email"
+        />
+        <textarea
+          required
+          id="cMsg"
+          rows="3"
+          class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-sm text-on-surface focus:border-primary-container focus:outline-none resize-none"
+          placeholder="Message"
+        ></textarea>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-lg bg-primary-container text-on-primary-container font-bold hover:shadow-[0_0_20px_rgba(0,240,255,0.35)] transition-all flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-[18px]">send</span>
+          <span class="lang-en">Send via Telegram</span>
+          <span class="lang-kh hidden">ផ្ញើតាម Telegram</span>
+        </button>
+      </form>
+      <div class="flex flex-col items-center gap-2 text-center pt-4">
+        <div class="flex items-center gap-2">
+          <img
+            alt=""
+            class="h-6 w-6 rounded-sm opacity-50 grayscale"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmDb2-Bdca22J8jubMsqbf2MLdM-Ghy1NQ143H4lzy8vP045z5Ufg3WVVLq4O6PwC5Lkx5DmRmaRvyi3epOmn9ylcZ2kjiCACKgtU8J7tLcQ8vYcAHQg4M7KRe1PXTsVXVXlfMfvUc_LsI2cKocHJXSBOHi3bJyIMHyA-N6iTaxP430tl31SyLbOkPG7uRgJCeZ8IQQz2Y3u008u_Nn-kB1wqmnb2INv7gbHWFTz12rBlzhcw9xMuMxw"
+          />
+          <span class="font-display-lg text-lg text-primary opacity-50"
+            >Van Choulay</span
+          >
+        </div>
+        <p class="text-on-surface-variant text-xs flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px]">location_on</span>
+          <span class="lang-en"
+            >Chbar Mon, Kampong Speu Province, Cambodia</span
+          >
+          <span class="lang-kh hidden"
+            >ក្រុងច្បារមន ខេត្តកំពង់ស្ពឺ កម្ពុជា</span
+          >
+        </p>
+        <p
+          class="font-label-caps text-label-caps text-on-surface-variant text-[11px]"
+        >
+          © 2026 Van Choulay · Built with Glassmorphism
+        </p>
+      </div>
+    </footer>
+
+    <!-- About Me Modal -->
+    <div
+      id="aboutModal"
+      class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    >
+      <div
+        class="glass-panel rounded-xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 modal-in border border-primary-container/20 shadow-2xl"
+      >
+        <div
+          class="flex justify-between items-start gap-3 mb-4 sticky top-0 bg-surface-container/90 backdrop-blur py-1"
+        >
+          <h3
+            class="font-headline-md text-lg text-primary-container flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined">person</span> About Me
+          </h3>
+          <button
+            type="button"
+            onclick="closeAbout()"
+            class="text-on-surface-variant hover:text-primary p-1"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="text-on-surface-variant text-sm leading-relaxed space-y-3">
+          <p>
+            Hello! My name is
+            <strong class="text-on-surface">Van Choulay</strong>. I am
+            <strong>17year old</strong> and a first-year Information Technology
+            (IT) student at
+            <strong class="text-on-surface"
+              >Brachñāsāstra Technology Institute</strong
+            >
+            in Kampong Speu Province, Cambodia.
+          </p>
+          <p>
+            I graduated from high school in
+            <strong class="text-on-surface">2025 with a Grade B</strong>.
+            Currently, I am focused on developing my skills in web development
+            through both my university studies and self-learning at home. I
+            enjoy exploring new technologies, solving problems, and continuously
+            improving my knowledge.
+          </p>
+          <p>
+            I have experience with
+            <strong class="text-on-surface"
+              >HTML, CSS, and basic JavaScript</strong
+            >. To strengthen my skills, I have built several personal web
+            projects using HTML and CSS. These projects were created as part of
+            my learning journey and demonstrate my passion for web development
+            and my willingness to learn through practice.
+          </p>
+          <p>
+            In addition, I participated in the
+            <strong class="text-on-surface"
+              >IT Professional V Workshop on January 25, 2026</strong
+            >, where I gained valuable insights into the IT industry and
+            professional development.
+          </p>
+          <p>
+            This portfolio showcases my education, technical skills, and
+            personal projects. I am committed to continuous learning and look
+            forward to growing as a web developer while contributing to
+            meaningful and innovative projects.
+          </p>
+          <p
+            class="text-xs text-on-surface-variant/80 pt-2 border-t border-outline-variant/30 flex items-center gap-1"
+          >
+            <span class="material-symbols-outlined text-[14px]"
+              >location_on</span
+            >
+            Currently: Chbar Mon City, Kampong Speu Province (ក្រុងច្បារមន
+            ខេត្តកំពង់ស្ពឺ)
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeAbout()"
+          class="mt-5 w-full py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold text-sm hover:brightness-110"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Generic info modal -->
+    <div
+      id="infoModal"
+      class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    >
+      <div
+        class="glass-panel rounded-xl w-full max-w-md p-6 modal-in border border-primary-container/20"
+      >
+        <div class="flex justify-between items-start gap-3 mb-3">
+          <h3
+            id="modalTitle"
+            class="font-headline-md text-lg text-primary-container"
+          ></h3>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="text-on-surface-variant hover:text-primary p-1"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <p
+          id="modalBody"
+          class="text-on-surface-variant text-sm leading-relaxed mb-2"
+        ></p>
+        <p
+          id="modalMeta"
+          class="font-code-sm text-xs text-on-surface-variant/70 mb-5"
+        ></p>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="w-full py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold text-sm"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="toast"
+      class="fixed bottom-6 right-4 left-4 sm:left-auto sm:right-6 z-[70] hidden px-4 py-3 rounded-xl glass-panel border border-primary-container/30 text-sm text-primary-container text-center sm:text-left shadow-lg"
+    ></div>
+
+    <script>
+      const TELEGRAM_USER = "VanCHOULAY";
+
+      // Shader
+      (function () {
+        const canvas = document.getElementById("shader-canvas");
+        if (!canvas) return;
+        function syncSize() {
+          const w = canvas.clientWidth || 1280,
+            h = canvas.clientHeight || 720;
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+        }
+        if (typeof ResizeObserver !== "undefined")
+          new ResizeObserver(syncSize).observe(canvas);
+        syncSize();
+        const gl =
+          canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+        if (!gl) return;
+        const vs = `attribute vec2 a_position;varying vec2 v_texCoord;void main(){v_texCoord=a_position*0.5+0.5;gl_Position=vec4(a_position,0.0,1.0);}`;
+        const fs = `precision highp float;varying vec2 v_texCoord;uniform float u_time;
+        void main(){vec2 uv=v_texCoord;float n1=sin(uv.x*5.0+u_time*0.2)*0.5+0.5;float n2=cos(uv.y*3.0-u_time*0.15)*0.5+0.5;
+        vec3 c1=vec3(0.04);vec3 c2=vec3(0.0,0.18,0.28);vec3 accent=vec3(0.0,0.94,1.0);
+        vec3 col=mix(c1,c2,(n1+n2)*0.15);float g=pow(0.012/length(mod(uv*12.0+u_time*0.04,1.0)-0.5),1.15);
+        col+=accent*g*0.06;gl_FragColor=vec4(col,1.0);}`;
+        function cs(t, s) {
+          const sh = gl.createShader(t);
+          gl.shaderSource(sh, s);
+          gl.compileShader(sh);
+          return sh;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+          gl.STATIC_DRAW,
+        );
+        const pos = gl.getAttribLocation(prog, "a_position");
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        const uTime = gl.getUniformLocation(prog, "u_time");
+        function render(t) {
+          if (typeof ResizeObserver === "undefined") syncSize();
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          if (uTime) gl.uniform1f(uTime, t * 0.001);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(render);
+        }
+        render(0);
+      })();
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("active");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
+
+      let currentLang = "en";
+      document.getElementById("langToggle").addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "kh" : "en";
+        document
+          .querySelectorAll(".lang-en")
+          .forEach((el) => el.classList.toggle("hidden", currentLang !== "en"));
+        document
+          .querySelectorAll(".lang-kh")
+          .forEach((el) => el.classList.toggle("hidden", currentLang !== "kh"));
+        document.getElementById("langLabel").textContent =
+          currentLang === "en" ? "EN" : "KH";
+        document.documentElement.lang = currentLang === "kh" ? "km" : "en";
+      });
+
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIcon = document.getElementById("menuIcon");
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+        menuIcon.textContent = mobileMenu.classList.contains("open")
+          ? "close"
+          : "menu";
+      });
+      function closeMobile() {
+        mobileMenu.classList.remove("open");
+        menuIcon.textContent = "menu";
+      }
+
+      function openAboutMe() {
+        const m = document.getElementById("aboutModal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+      function closeAbout() {
+        document.getElementById("aboutModal").classList.add("hidden");
+        document.getElementById("aboutModal").classList.remove("flex");
+      }
+      document.getElementById("aboutModal").addEventListener("click", (e) => {
+        if (e.target.id === "aboutModal") closeAbout();
+      });
+
+      function openProject(title, body, meta) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").textContent = body;
+        document.getElementById("modalMeta").textContent = meta || "";
+        const m = document.getElementById("infoModal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+      function showSkill(title, body, level) {
+        openProject(title, body, "Proficiency ≈ " + level);
+      }
+      function closeModal() {
+        document.getElementById("infoModal").classList.add("hidden");
+        document.getElementById("infoModal").classList.remove("flex");
+      }
+      document.getElementById("infoModal").addEventListener("click", (e) => {
+        if (e.target.id === "infoModal") closeModal();
+      });
+
+      /** Send contact form → open Telegram with pre-filled message */
+      function sendToTelegram() {
+        const name = document.getElementById("cName").value.trim();
+        const email = document.getElementById("cEmail").value.trim();
+        const msg = document.getElementById("cMsg").value.trim();
+        const url = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(`Portfolio contact from ${name}\nEmail: ${email}\n\n${msg}`)}`;
+        window.open(url, "_blank", "noopener");
+        showToast(
+          currentLang === "kh"
+            ? "បើក Telegram ដើម្បីផ្ញើសារ…"
+            : "Opening Telegram to send your message…",
+        );
+        document.getElementById("contactForm").reset();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(window.__tt);
+        window.__tt = setTimeout(() => t.classList.add("hidden"), 3200);
+      }
+      // IT Professional V — gallery images (add/replace paths)
+      const galleryImages = [
+        { src: "./image5.png", caption: "IT Professional V — Workshop (main)" },
+        { src: "./image1.png", caption: "IT Professional V — Session photo" },
+        { src: "./image2.png", caption: "IT Professional V — Team / event" },
+      ];
+
+      let galleryIndex = 0;
+
+      function openGallery(startIndex) {
+        galleryIndex = startIndex || 0;
+        const modal = document.getElementById("galleryModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        renderGallery();
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeGallery() {
+        const modal = document.getElementById("galleryModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      function galleryPrev() {
+        galleryIndex =
+          (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
+        renderGallery();
+      }
+
+      function galleryNext() {
+        galleryIndex = (galleryIndex + 1) % galleryImages.length;
+        renderGallery();
+      }
+
+      function renderGallery() {
+        const item = galleryImages[galleryIndex];
+        document.getElementById("galleryImg").src = item.src;
+        document.getElementById("galleryCaption").textContent =
+          item.caption +
+          " · " +
+          (galleryIndex + 1) +
+          " / " +
+          galleryImages.length;
+
+        const dots = document.getElementById("galleryDots");
+        dots.innerHTML = galleryImages
+          .map(
+            (_, i) =>
+              `<button type="button" onclick="galleryIndex=${i};renderGallery()" class="w-2.5 h-2.5 rounded-full transition-all ${
+                i === galleryIndex
+                  ? "bg-primary-container scale-125"
+                  : "bg-white/30 hover:bg-white/50"
+              }" aria-label="Photo ${i + 1}"></button>`,
+          )
+          .join("");
+      }
+
+      document.getElementById("galleryModal").addEventListener("click", (e) => {
+        if (e.target.id === "galleryModal") closeGallery();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const modal = document.getElementById("galleryModal");
+        if (modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeGallery();
+        if (e.key === "ArrowLeft") galleryPrev();
+        if (e.key === "ArrowRight") galleryNext();
+      });
+    </script>
+  </body>
+</html>
